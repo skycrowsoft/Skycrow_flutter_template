@@ -1,0 +1,146 @@
+name: template
+description: "Initial construction based on MVVM Design pattern and bloc/cubit state managment"
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+
+  # State Management
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.7
+  dartz: ^0.10.1
+
+  # Networking
+  dio: ^5.8.0
+  pretty_dio_logger: ^1.4.0
+  requests_inspector: ^5.0.3
+  cached_network_image: ^3.4.1
+
+  # Dependency Injection
+  get_it: ^8.2.0
+
+  # Firebase
+  firebase_messaging: ^15.2.7
+  firebase_core: ^3.14.0
+
+  # UI Components
+  flutter_screenutil: ^5.9.3
+  flutter_svg: ^2.1.0
+  lottie: ^3.3.1
+  skeletonizer: ^2.1.2
+  dropdown_button2: ^2.3.9
+  country_picker: ^2.0.27
+  textfield_datepicker: ^0.2.0
+
+  # Utilities
+  intl: ^0.20.2
+  shared_preferences: ^2.5.3
+  fluttertoast: ^8.2.1
+  url_launcher: ^6.3.1
+  easy_localization: ^3.0.7+1
+  art_sweetalert: ^0.0.5
+
+  # File/Media Handling
+  image_picker: ^1.2.1
+  file_picker: ^10.2.0
+
+  # Maps & Location
+  google_maps_flutter: ^2.12.2
+
+  # Authentication
+  google_sign_in: ^6.3.0
+  sign_in_with_apple: ^7.0.1
+
+  #animation
+  flutter_animate: ^4.5.2
+
+  cupertino_icons: ^1.0.8
+
+  flutter_libphonenumber: ^2.5.1
+
+  country_code_picker: ^3.4.0
+  geocoding: ^4.0.0
+
+  dotted_border: ^3.1.0
+  country_flags: ^2.1.0
+
+  carousel_slider: ^5.1.1
+
+  top_snackbar_flutter: ^3.3.0
+  smooth_page_indicator: ^2.0.1
+  flutter_rating_bar: ^4.0.1
+  geolocator: ^14.0.2
+  go_router: ^17.1.0
+  path_provider: ^2.1.5
+  injectable: ^2.7.1+4
+  bloc: ^9.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+  build_runner: ^2.11.1
+  flutter_gen_runner: ^5.10.0
+  injectable_generator: ^2.12.0
+
+
+
+flutter_gen:
+  output: lib/gen/ # Optional (default: lib/gen/)
+  line_length: 80 # Optional (default: 80)
+
+  # Optional
+  integrations:
+    flutter_svg: true
+    #flare_flutter: true
+    rive: true
+    lottie: true
+
+
+
+dependency_overrides:
+  intl: ^0.18.0
+
+flutter:
+
+
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/sounds/
+    - assets/svg/
+    - assets/font/
+    - assets/lottie/
+    - assets/locales/ar.json
+    - assets/locales/en.json
+
+
+
+  # font
+  fonts:
+    - family: IBM Plex Sans Arabic
+      fonts:
+        - asset: assets/font/IBMPlexSansArabic-Thin.ttf
+          weight: 300
+        - asset: assets/font/IBMPlexSansArabic-Light.ttf
+          weight: 400
+        - asset: assets/font/IBMPlexSansArabic-ExtraLight.ttf
+          weight: 500
+        - asset: assets/font/IBMPlexSansArabic-Medium.ttf
+          weight: 600
+        - asset: assets/font/IBMPlexSansArabic-Regular.ttf
+          weight: 700
+        - asset: assets/font/IBMPlexSansArabic-SemiBold.ttf
+          weight: 800
+        - asset: assets/font/IBMPlexSansArabic-Bold.ttf
+          weight: 900
