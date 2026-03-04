@@ -10,6 +10,7 @@ import '../routing/app_routes.dart';
 import '../network/dio_api_manager.dart';
 import 'Colors/app_colors.dart';
 import 'Components/TextApp/text_app.dart';
+import 'package:emam/core/managers/SizeManagers/font_size_manager.dart';
 
 class Utils {
   static void goToRoute(
@@ -107,7 +108,7 @@ class Utils {
         TextApp(
           text: formatPrice(price),
           style: TextStyle(
-            fontSize: 18.sp,
+            fontSize: FontSizeManager.fontSize18,
             fontWeight: FontWeight.w500,
             color: priceColor ?? AppColors.primary,
           ),
@@ -116,7 +117,7 @@ class Utils {
         TextApp(
           text: 'qar',
           style: TextStyle(
-            fontSize: 18.sp,
+            fontSize: FontSizeManager.fontSize18,
             fontWeight: FontWeight.w500,
             color: priceColor ?? AppColors.primary,
           ),

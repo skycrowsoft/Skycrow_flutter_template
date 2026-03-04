@@ -1,6 +1,7 @@
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../Colors/app_colors.dart';
+import 'package:emam/core/managers/SizeManagers/font_size_manager.dart';
 
 void showToast(String message) {
   Fluttertoast.cancel();
@@ -11,7 +12,7 @@ void showToast(String message) {
       timeInSecForIosWeb: 3,
       backgroundColor: AppColors.black,
       textColor: AppColors.white,
-      fontSize: 14.0);
+      fontSize: FontSizeManager.fontSize14);
 }
 
 /// reference

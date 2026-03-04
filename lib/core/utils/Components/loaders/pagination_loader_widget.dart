@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:emam/core/managers/ColorsManager/color_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
+
+import '../../../managers/SizeManagers/round_size_manager.dart';
 
 class PaginationLoaderWidget extends StatelessWidget {
   final bool isLoading;
@@ -9,9 +13,9 @@ class PaginationLoaderWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedContainer(
       curve: Curves.bounceInOut,
-      padding: const EdgeInsets.all(10),
+      padding:  EdgeInsets.all(RoundSizeManager.r10),
       height: isLoading ? 55.0 : 0,
-      color: isLoading ? Theme.of(context).cardColor : Colors.transparent,
+      color: isLoading ? Theme.of(context).cardColor : ColorManager.transparent,
       duration: const Duration(milliseconds: 300),
       child: const Center(
         child: CircularProgressIndicator(),

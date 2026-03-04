@@ -1,17 +1,19 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:country_flags/country_flags.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
 import 'package:flutter_libphonenumber/flutter_libphonenumber.dart' as plugin;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../managers/SizeManagers/font_size_manager.dart';
-import '../../../managers/SizeManagers/spacing_size_manager.dart';
+import '../../../managers/SizeManagers/round_size_manager.dart';
 import '../../../validations/validator.dart';
 import '../../Colors/app_colors.dart';
 import '../../Colors/text_colors.dart';
 import '../../../localization/app_localization_keys.dart';
 import '../../widgets/base_stateful_widget.dart';
 import '../TextApp/text_app.dart';
+import 'package:emam/core/managers/ColorsManager/color_manager.dart';
 
 class PhoneNumberFormFiledWidget extends BaseStatefulWidget {
   final String title;
@@ -127,7 +129,7 @@ class PhoneNumberFormFiledWidgetState
   Widget baseBuild(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: SpacingSizeManager.s8,
+      spacing: RoundSizeManager.r8,
       children: [
         RichText(
           text: TextSpan(
@@ -142,7 +144,7 @@ class PhoneNumberFormFiledWidgetState
           ),
         ),
         Row(
-          spacing: SpacingSizeManager.s4,
+          spacing: RoundSizeManager.r4,
           children: [
             // The CountryCodePicker widget
             Flexible(
@@ -160,27 +162,26 @@ class PhoneNumberFormFiledWidgetState
                 builder: (country) => DecoratedBox(
                   decoration: BoxDecoration(
                     color: AppColors.mainBackground,
-                    borderRadius: BorderRadius.circular(SpacingSizeManager.s16),
+                    borderRadius: BorderRadius.circular(RoundSizeManager.r16),
                     border: Border.all(color: AppColors.border),
                   ),
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: SpacingSizeManager.s8,
-                      vertical: SpacingSizeManager.s8,
+                      horizontal: SpacePaddingManager.spacePaddingW8,
+                      vertical: SpacePaddingManager.spacePaddingH8,
                     ),
 
                     child: Row(
-                      spacing: SpacingSizeManager.s2,
+                      spacing: RoundSizeManager.r2,
                       children: [
                         if (country?.code !=
                             null) // Only show flag if country code is available
                           CountryFlag.fromCountryCode(
                             country!.code ?? 'SA',
-                            height: SpacingSizeManager.s16,
+                            height: SpacePaddingManager.spacePaddingH16,
                             // Adjust flag height as needed
-                            width: SpacingSizeManager.s20,
-                            borderRadius: SpacingSizeManager
-                                .s2, // Adjust flag width as needed
+                            width: SpacePaddingManager.spacePaddingW20,
+                            borderRadius: RoundSizeManager.r2, // Adjust flag width as needed
                           ),
                         TextApp(
                           text: country?.dialCode ?? '',
@@ -188,7 +189,7 @@ class PhoneNumberFormFiledWidgetState
                         ),
                         const Icon(
                           Icons.keyboard_arrow_down,
-                          color: Colors.grey,
+                          color: ColorManager.grey,
                         ),
                       ],
                     ),
@@ -208,7 +209,7 @@ class PhoneNumberFormFiledWidgetState
                   hintText: exampleMobile,
                   fillColor: AppColors.mainBackground,
                   filled: true,
-                  contentPadding: EdgeInsets.all(SpacingSizeManager.s8),
+                  contentPadding: EdgeInsets.all(RoundSizeManager.r8),
                   counter: SizedBox(),
                   hintStyle: textTheme.labelMedium?.copyWith(
                     color: AppColors.hintText.withValues(alpha: 0.4),
@@ -217,7 +218,7 @@ class PhoneNumberFormFiledWidgetState
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(
-                      widget.radius ?? SpacingSizeManager.s26,
+                      widget.radius ?? RoundSizeManager.r26,
                     ),
                     borderSide: BorderSide(
                       color: widget.enableBorderColor ?? AppColors.border,
@@ -225,7 +226,7 @@ class PhoneNumberFormFiledWidgetState
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(
-                      widget.radius ?? SpacingSizeManager.s26,
+                      widget.radius ?? RoundSizeManager.r26,
                     ),
                     borderSide: BorderSide(
                       color: widget.focusColor ?? AppColors.error,
@@ -234,7 +235,7 @@ class PhoneNumberFormFiledWidgetState
                   focusColor: widget.focusColor,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(
-                      widget.radius ?? SpacingSizeManager.s26,
+                      widget.radius ?? RoundSizeManager.r26,
                     ),
                   ),
                   // an add a hint text here

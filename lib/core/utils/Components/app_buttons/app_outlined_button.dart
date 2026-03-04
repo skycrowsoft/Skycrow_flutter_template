@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'common_widgets.dart';
+import 'package:emam/core/managers/SizeManagers/round_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
 
 class AppOutlinedButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -36,13 +38,13 @@ class AppOutlinedButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return OutlinedButton(
       style: OutlinedButton.styleFrom(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(RoundSizeManager.r10)),
         side: BorderSide(
           width: 0.50,
           color: borderColor ?? const Color(0xFFCFD4DC),
         ),
         padding:
-            padding ?? const EdgeInsets.symmetric(horizontal: 30, vertical: 12),
+            padding ??  EdgeInsets.symmetric(horizontal: 30, vertical: SpacePaddingManager.spacePaddingH12),
       ),
       onPressed: onPressed,
       child: child,

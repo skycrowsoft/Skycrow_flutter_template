@@ -4,6 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../utils/Colors/app_colors.dart';
 import '../utils/Colors/text_colors.dart';
 import '../managers/SizeManagers/font_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/round_size_manager.dart';
+import 'package:emam/core/managers/ColorsManager/color_manager.dart';
 
 abstract class BaseAppTheme {
   ThemeData get themeDataLight;
@@ -27,12 +29,12 @@ class LightAppTheme implements BaseAppTheme {
       ),
       primaryColor: AppColors.primary,
       brightness: Brightness.light,
-      scaffoldBackgroundColor: Colors.white,
+      scaffoldBackgroundColor: ColorManager.white,
       // textTheme: txtThemeLight,
       cardTheme: ThemeData.light().cardTheme.copyWith(
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10.r),
+          borderRadius: BorderRadius.circular(RoundSizeManager.r10),
         ),
       ),
       appBarTheme: ThemeData.light().appBarTheme.copyWith(
@@ -43,10 +45,10 @@ class LightAppTheme implements BaseAppTheme {
         centerTitle: false,
         titleTextStyle: TextStyle(
           color: Color(0xFF0F1728),
-          fontSize: 18.sp,
+          fontSize: FontSizeManager.fontSize18,
           fontWeight: FontWeight.w600,
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: ColorManager.white,
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'common_widgets.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
 
 class AppTextButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -34,7 +35,7 @@ class AppTextButton extends StatelessWidget {
     return TextButton(
       style: TextButton.styleFrom(
         padding:
-            padding ?? const EdgeInsets.symmetric(horizontal: 30, vertical: 12),
+            padding ??  EdgeInsets.symmetric(horizontal: 30, vertical: SpacePaddingManager.spacePaddingH12),
       ),
       onPressed: onPressed,
       child: child,

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../widgets/base_stateless_widget.dart';
+import 'package:emam/core/managers/SizeManagers/font_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
 
 //ignore:must_be_immutable
 class BaseBottomSheetWidget extends BaseStatelessWidget {
@@ -21,7 +23,7 @@ class BaseBottomSheetWidget extends BaseStatelessWidget {
     return SizedBox(
       child: Card(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+          padding: EdgeInsets.symmetric(horizontal: SpacePaddingManager.spacePaddingW20, vertical: SpacePaddingManager.spacePaddingH16),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -31,9 +33,9 @@ class BaseBottomSheetWidget extends BaseStatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: Color(0xFF0F0F0F),
-                        fontSize: 18,
+                        fontSize: FontSizeManager.fontSize18,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

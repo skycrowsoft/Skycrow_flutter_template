@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../managers/SizeManagers/spacing_size_manager.dart';
+import '../../../managers/SizeManagers/round_size_manager.dart';
 import '../../Colors/app_colors.dart';
 import 'common_widgets.dart';
 
@@ -70,23 +70,21 @@ class AppElevatedButton extends StatelessWidget {
           style ??
           ButtonStyle(
             padding: WidgetStateProperty.resolveWith((v) => padding),
-
             minimumSize: WidgetStateProperty.resolveWith(
               (v) =>
-                  minimumSize ?? Size(double.maxFinite, SpacingSizeManager.s50),
+                  minimumSize ?? Size(double.maxFinite, RoundSizeManager.r50),
             ),
             shape: WidgetStateProperty.resolveWith(
               (v) =>
                   shape ??
                   RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(SpacingSizeManager.s14),
+                    borderRadius: BorderRadius.circular(RoundSizeManager.r14),
                   ),
             ),
             backgroundColor: WidgetStateColor.resolveWith(
               (v) => color ?? AppColors.primary,
             ),
           ),
-
       onPressed: onPressed,
       child: label,
     );

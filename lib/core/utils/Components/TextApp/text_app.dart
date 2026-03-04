@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../Colors/text_colors.dart';
 import '../../widgets/base_stateless_widget.dart';
+import 'package:emam/core/managers/SizeManagers/font_size_manager.dart';
+import 'package:emam/core/utils/Components/TextApp/text_app.dart';
 
 class TextApp extends BaseStatelessWidget {
   final String text;
@@ -47,7 +49,7 @@ class TextApp extends BaseStatelessWidget {
           TextStyle(
             color: color ?? TextColors.primary,
             fontWeight: fontWeight ?? FontWeight.w600,
-            fontSize: fontSize != null ? fontSize!.sp : 16.sp,
+            fontSize: fontSize != null ? fontSize!.sp : FontSizeManager.fontSize16,
             decoration: textDecoration,
             height: lineHeight,
             fontFamily: fontFamily ?? 'IBM Plex Sans Arabic',

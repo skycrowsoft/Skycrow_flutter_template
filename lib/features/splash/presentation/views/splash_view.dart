@@ -1,12 +1,11 @@
+import 'package:emam/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../core/routing/app_routes_manager.dart';
-import '../../../../core/managers/SizeManagers/spacing_size_manager.dart';
 import '../../../../core/managers/preferences/preferences_manager.dart';
 import '../../../../core/utils/Components/TextApp/text_app.dart';
 import '../../../../core/localization/app_localization_keys.dart';
-import '../../../../core/utils/res/app_images.dart';
 import '../../../../core/managers/SizeManagers/font_size_manager.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/utils/widgets/base_stateful_screen_widget.dart';
@@ -37,11 +36,7 @@ class _SplashView extends BaseScreenState<SplashView> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(
-              AppImages.logo,
-              width: AppSizeManager.s200,
-              height: AppSizeManager.s200,
-            ).animate().flipH(duration: 2500.milliseconds),
+            Assets.images.logo.image().animate().flipH(duration: 2500.milliseconds),
             TextApp(
                   text: LocalizationKeys.appName,
                   fontSize: FontSizeManager.fontSize24,

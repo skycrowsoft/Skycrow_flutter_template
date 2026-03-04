@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:url_launcher/url_launcher_string.dart';
+import 'package:emam/core/managers/SizeManagers/round_size_manager.dart';
 
 class StaticMapWidget extends StatelessWidget {
   final double latitude;
@@ -32,7 +33,7 @@ class StaticMapWidget extends StatelessWidget {
         child: AbsorbPointer(
           absorbing: true,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(10.r),
+            borderRadius: BorderRadius.circular(RoundSizeManager.r10),
             child: GoogleMap(
               zoomGesturesEnabled: true,
               initialCameraPosition: initialPosition,

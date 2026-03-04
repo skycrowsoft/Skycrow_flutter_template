@@ -3,13 +3,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../gen/assets.gen.dart';
+import '../../managers/SizeManagers/space_padding_manager.dart';
 import '../../routing/app_routes.dart';
 import '../../managers/SizeManagers/font_size_manager.dart';
-import '../../managers/SizeManagers/spacing_size_manager.dart';
+import '../../managers/SizeManagers/round_size_manager.dart';
 import '../Colors/app_colors.dart';
 import '../Components/IconsOrImages/svg_component.dart';
 import '../Components/TextApp/text_app.dart';
 import '../style/text_style.dart';
+import 'package:emam/core/managers/SizeManagers/font_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/round_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_sizebox_manager.dart';
+
+
+
+
 
 class SweetAlert<T> {
   static Future showBasicAlert(
@@ -47,7 +56,7 @@ class SweetAlert<T> {
         customColumns: [
           if (image != null) ...[
             image,
-            const SizedBox(height: 16),
+            SpaceSizeBoxManager.spaceV16,
           ] else ...[
             SvgComponent(
               Assets.svg.successFilled.path,
@@ -60,7 +69,7 @@ class SweetAlert<T> {
             style: AppTextStyle.medium14.copyWith(color: AppColors.black),
           ),
           if (desc != null) ...[
-            const SizedBox(height: 16),
+            SpaceSizeBoxManager.spaceV16,
             TextApp(
               text: desc,
               style: AppTextStyle.medium14.copyWith(color: AppColors.hintText),
@@ -96,11 +105,11 @@ class SweetAlert<T> {
 
           insetAnimationDuration: const Duration(milliseconds: 600),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(SpacingSizeManager.s16),
+            borderRadius: BorderRadius.circular(RoundSizeManager.r16),
           ),
           insetPadding: EdgeInsets.symmetric(
-            horizontal: SpacingSizeManager.s16,
-            vertical: SpacingSizeManager.s14,
+            horizontal: SpacePaddingManager.spacePaddingW16,
+            vertical: SpacePaddingManager.spacePaddingH14,
           ),
 
           child: Column(
@@ -110,15 +119,15 @@ class SweetAlert<T> {
 
             children: [
               if (image != null) ...[
-                SizedBox(height: 16),
+                SpaceSizeBoxManager.spaceV16,
                 image,
-                SizedBox(height: 16),
+                SpaceSizeBoxManager.spaceV16,
               ],
               SizedBox(
-                height: 50.w,
+                height: SpacePaddingManager.spacePaddingH50,
 
                 child: Padding(
-                  padding: EdgeInsets.all(SpacingSizeManager.s16),
+                  padding: EdgeInsets.all(RoundSizeManager.r16),
                   child: TextApp(
                     text: title,
                     fontSize: FontSizeManager.fontSize14,
@@ -129,13 +138,13 @@ class SweetAlert<T> {
                   ),
                 ),
               ),
-              SizedBox(height: 16),
+              SpaceSizeBoxManager.spaceV16,
               if (desc != null) ...[
                 Padding(
-                  padding: const EdgeInsets.all(8),
+                  padding:  EdgeInsets.all(SpacePaddingManager.spacePaddingW8),
                   child: TextApp(
                     text: desc,
-                    fontSize: 14,
+                    fontSize: FontSizeManager.fontSize14,
                     lineHeight: 1.5,
                     color: AppColors.hintText,
                     fontWeight: FontWeight.w400,
@@ -143,8 +152,8 @@ class SweetAlert<T> {
                   ),
                 ),
               ],
-              if (actions != null) ...[SizedBox(height: 16), actions],
-              SizedBox(height: 16),
+              if (actions != null) ...[SpaceSizeBoxManager.spaceV16, actions],
+              SpaceSizeBoxManager.spaceV16,
             ],
           ),
         );
@@ -169,11 +178,11 @@ class SweetAlert<T> {
 
           insetAnimationDuration: const Duration(milliseconds: 600),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(SpacingSizeManager.s16),
+            borderRadius: BorderRadius.circular(RoundSizeManager.r16),
           ),
           insetPadding: EdgeInsets.symmetric(
-            horizontal: SpacingSizeManager.s16,
-            vertical: SpacingSizeManager.s14,
+            horizontal: SpacePaddingManager.spacePaddingW16,
+            vertical: SpacePaddingManager.spacePaddingH14,
           ),
 
           child: Column(
@@ -182,13 +191,13 @@ class SweetAlert<T> {
             mainAxisSize: MainAxisSize.min,
 
             children: [
-              SizedBox(height: 16),
-              if (image != null) ...[image, SizedBox(height: 8)],
+              SpaceSizeBoxManager.spaceV16,
+              if (image != null) ...[image, SpaceSizeBoxManager.spaceV8],
               SizedBox(
-                height: 40.w,
+                height: SpacePaddingManager.spacePaddingH40,
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: SpacingSizeManager.s16,
+                    horizontal: SpacePaddingManager.spacePaddingW16,
                   ),
                   child: TextApp(
                     text: title,
@@ -203,10 +212,10 @@ class SweetAlert<T> {
 
               if (desc != null) ...[
                 Padding(
-                  padding: const EdgeInsets.all(8),
+                  padding:  EdgeInsets.all(RoundSizeManager.r10),
                   child: TextApp(
                     text: desc,
-                    fontSize: 14,
+                    fontSize: FontSizeManager.fontSize14,
                     lineHeight: 1.5,
                     color: AppColors.hintText,
                     fontWeight: FontWeight.w400,
@@ -214,8 +223,8 @@ class SweetAlert<T> {
                   ),
                 ),
               ],
-              if (actions != null) ...[SizedBox(height: 8), actions],
-              SizedBox(height: 16),
+              if (actions != null) ...[SpaceSizeBoxManager.spaceV8, actions],
+              SpaceSizeBoxManager.spaceV16,
             ],
           ),
         );

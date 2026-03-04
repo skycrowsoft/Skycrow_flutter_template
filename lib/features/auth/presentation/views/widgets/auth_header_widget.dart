@@ -3,15 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../core/utils/Colors/app_colors.dart';
 import 'auth_header_clipper.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
 
 class AuthHeaderWidget extends StatelessWidget {
-  final VoidCallback? onBackPressed;
-  final bool showBackButton;
-
   const AuthHeaderWidget({
     super.key,
-    this.onBackPressed,
-    this.showBackButton = true,
   });
 
   @override
@@ -20,7 +16,7 @@ class AuthHeaderWidget extends StatelessWidget {
       clipper: AuthHeaderClipper(),
       child: Container(
         width: double.infinity,
-        height: 160.h,
+        height: SpacePaddingManager.spacePaddingH160,
         color: AppColors.primary,
         child: const SafeArea(bottom: false, child: SizedBox.shrink()),
       ),

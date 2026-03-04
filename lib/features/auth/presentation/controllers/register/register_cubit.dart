@@ -1,7 +1,7 @@
 import 'dart:developer';
 
+import 'package:emam/features/auth/presentation/controllers/register/register_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:template/features/auth/presentation/controllers/register/register_state.dart';
 
 import '../../../../../core/enums/general.dart';
 import '../../../../../core/errors/error_api_model.dart';

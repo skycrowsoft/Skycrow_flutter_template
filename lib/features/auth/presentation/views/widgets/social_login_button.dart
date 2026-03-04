@@ -4,6 +4,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../../core/utils/Colors/app_colors.dart';
 import '../../../../../core/utils/style/text_style.dart';
+import 'package:emam/core/managers/ColorsManager/color_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_sizebox_manager.dart';
+import 'package:emam/core/utils/Components/TextApp/text_app.dart';
+import 'package:emam/core/managers/SizeManagers/round_size_manager.dart';
+
+
 
 class SocialLoginButton extends StatelessWidget {
   final String iconPath;
@@ -26,14 +33,14 @@ class SocialLoginButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        height: 56.h,
+        height: SpacePaddingManager.spacePaddingH56,
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
+          borderRadius: BorderRadius.circular(borderRadius ?? RoundSizeManager.r8),
           border: Border.all(color: AppColors.border),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.02),
+              color: ColorManager.black.withOpacity(0.02),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -43,9 +50,9 @@ class SocialLoginButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           textDirection: TextDirection.ltr,
           children: [
-            SvgPicture.asset(iconPath, width: 24.w, height: 24.w),
-            12.horizontalSpace,
-            Text(
+            SvgPicture.asset(iconPath, width: SpacePaddingManager.spacePaddingW24, height: SpacePaddingManager.spacePaddingH24),
+            SpaceSizeBoxManager.spaceH12,
+            TextApp(text: 
               title,
               style:
                   textStyle ??

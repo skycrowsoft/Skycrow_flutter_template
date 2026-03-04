@@ -4,10 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../extensions/extension_string.dart';
+import '../../../managers/SizeManagers/space_sizebox_manager.dart';
 import '../../Colors/app_colors.dart';
 import '../../Colors/text_colors.dart';
 import '../../../localization/app_localization_keys.dart';
 import '../../widgets/base_stateless_widget.dart';
+import 'package:emam/core/managers/SizeManagers/round_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/font_size_manager.dart';
+import 'package:emam/core/managers/ColorsManager/color_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
 
 class CountryPickerWidgetItem extends Equatable {
   final String value;
@@ -59,12 +64,12 @@ class CountryPickerFormFieldWidget extends FormField<CountryPickerWidgetItem> {
                Text(
                  requiredTitle ? title.concatenateAsterisk : title,
                  style: TextStyle(
-                   fontSize: 14,
+                   fontSize: FontSizeManager.fontSize14,
                    color: TextColors.titleColor,
                    fontWeight: FontWeight.w500,
                  ),
                ),
-               const SizedBox(height: 10),
+               SpaceSizeBoxManager.spaceV10,
                Focus(
                  canRequestFocus: false,
                  skipTraversal: true,
@@ -75,7 +80,7 @@ class CountryPickerFormFieldWidget extends FormField<CountryPickerWidgetItem> {
                          errorText: field.errorText,
                          enabled: enabled,
                          border: OutlineInputBorder(
-                           borderRadius: BorderRadius.circular(10),
+                           borderRadius: BorderRadius.circular(RoundSizeManager.r10),
                          ),
                          suffixIcon: Icon(
                            Icons.keyboard_arrow_down,
@@ -89,7 +94,7 @@ class CountryPickerFormFieldWidget extends FormField<CountryPickerWidgetItem> {
                            vertical: 15.h,
                          ),
                          enabledBorder: OutlineInputBorder(
-                           borderRadius: BorderRadius.circular(10),
+                           borderRadius: BorderRadius.circular(RoundSizeManager.r10),
                            borderSide: const BorderSide(
                              color: AppColors.border,
                            ),
@@ -165,7 +170,7 @@ class _CountryPickerWidget extends BaseStatelessWidget {
         padding: EdgeInsets.zero,
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(10.0),
+          borderRadius: BorderRadius.circular(RoundSizeManager.r10),
         ),
         child: Text(
           selectedItem?.value ?? hintText,
@@ -186,7 +191,7 @@ class _CountryPickerWidget extends BaseStatelessWidget {
       context: context,
       countryListTheme: CountryListThemeData(
         flagSize: 25,
-        backgroundColor: Colors.white,
+        backgroundColor: ColorManager.white,
         bottomSheetHeight: height - kToolbarHeight,
         // radius for the BottomSheet.
         borderRadius: const BorderRadius.only(

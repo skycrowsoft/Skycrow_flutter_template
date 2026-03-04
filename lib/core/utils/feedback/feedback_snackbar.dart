@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:emam/core/utils/Components/TextApp/text_app.dart';
 
 SnackBar createSnackBar(String message) {
   return SnackBar(
     duration: const Duration(seconds: 3),
-    content: Text(message),
+    content: TextApp(text: message),
   );
 }
 

@@ -14,6 +14,8 @@ import 'package:video_player/video_player.dart';
 import 'package:video_url_validator/video_url_validator.dart';
 
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+import 'package:emam/core/managers/ColorsManager/color_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
 
 class VideoViewerWidget extends StatelessWidget {
   VideoViewerWidget({super.key});
@@ -78,9 +80,9 @@ class _YoutubeViewerWidgetState extends BaseState<YoutubeViewerWidget> {
       actionsPadding: const EdgeInsets.only(left: 16.0),
       bottomActions: [
         CurrentPosition(),
-        const SizedBox(width: 10.0),
+        const SizedBox(width: SpacePaddingManager.spacePaddingW10),
         ProgressBar(isExpanded: true),
-        const SizedBox(width: 10.0),
+        const SizedBox(width: SpacePaddingManager.spacePaddingW10),
         RemainingDuration(),
         FullScreenButton(),
       ],
@@ -146,14 +148,14 @@ class _ExternalVideoViewerWidgetState
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const Icon(Icons.error, color: Colors.white),
-              SizedBox(height: 10.h),
-              Text(errorMessage, style: const TextStyle(color: Colors.white)),
+              const Icon(Icons.error, color: ColorManager.white),
+              SizedBox(height: SpacePaddingManager.spacePaddingH10),
+              Text(errorMessage, style: const TextStyle(color: ColorManager.white)),
               AppTextButton(
                 onPressed: _openVideoInExternal,
                 child: Text(
                   "${translate(LocalizationKeys.clickToOpenVideoInExternalBrowser)}\n${widget.videoUrl}",
-                  style: const TextStyle(color: Colors.white),
+                  style: const TextStyle(color: ColorManager.white),
                   textAlign: TextAlign.center,
                 ),
               ),

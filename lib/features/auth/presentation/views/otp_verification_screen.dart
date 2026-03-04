@@ -1,3 +1,4 @@
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -5,13 +6,21 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/localization/app_localization_keys.dart';
 import '../../../../core/routing/app_routes_manager.dart';
-import '../../../../core/managers/SizeManagers/spacing_size_manager.dart';
+import '../../../../core/managers/SizeManagers/round_size_manager.dart';
 import '../../../../core/utils/Colors/app_colors.dart';
 import '../../../../core/utils/Components/app_buttons/app_elevated_button.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/utils/widgets/base_stateful_screen_widget.dart';
 import 'widgets/auth_header_widget.dart';
 import '../../../../core/utils/style/text_style.dart';
+import 'package:emam/core/managers/SizeManagers/font_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_sizebox_manager.dart';
+import 'package:emam/core/utils/Components/TextApp/text_app.dart';
+
+
+
+
 
 class OtpVerificationScreen extends BaseStatefulScreenWidget {
   const OtpVerificationScreen({super.key});
@@ -47,21 +56,21 @@ class _OtpVerificationScreenState
       backgroundColor: AppColors.white,
       body: Column(
         children: [
-          AuthHeaderWidget(showBackButton: true),
+          AuthHeaderWidget(),
           Expanded(
             child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: SpacingSizeManager.s24),
+              padding: EdgeInsets.symmetric(horizontal: SpacePaddingManager.spacePaddingW24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  16.verticalSpace,
-                  Text(
+                  SpaceSizeBoxManager.spaceV16,
+                  TextApp(text: 
                     LocalizationKeys.enterVerificationCode,
                     textAlign: TextAlign.center,
                     style: AppTextStyle.bold24,
                   ),
-                  8.verticalSpace,
-                  Text(
+                  SpaceSizeBoxManager.spaceV8,
+                  TextApp(text: 
                     LocalizationKeys.otpCheckDescription.replaceFirst(
                       '{}',
                       '+974XXXXXXXXX',
@@ -69,7 +78,7 @@ class _OtpVerificationScreenState
                     textAlign: TextAlign.center,
                     style: AppTextStyle.regular16.copyWith(height: 1.5),
                   ),
-                  32.verticalSpace,
+                  SpaceSizeBoxManager.spaceV32,
 
                   // OTP Fields
                   Row(
@@ -77,10 +86,10 @@ class _OtpVerificationScreenState
                     children: List.generate(5, (index) {
                       return Container(
                         width: 58.w, // Adjusted for 5 fields
-                        height: 64.h,
+                        height: SpacePaddingManager.spacePaddingH64,
                         decoration: BoxDecoration(
                           color: AppColors.white,
-                          borderRadius: BorderRadius.circular(8.r),
+                          borderRadius: BorderRadius.circular(RoundSizeManager.r8),
                           border: Border.all(
                             color: _focusNodes[index].hasFocus
                                 ? AppColors.primary
@@ -114,7 +123,7 @@ class _OtpVerificationScreenState
                       );
                     }),
                   ),
-                  24.verticalSpace,
+                  SpaceSizeBoxManager.spaceV24,
 
                   // Resend text
                   RichText(
@@ -126,14 +135,14 @@ class _OtpVerificationScreenState
                           text: LocalizationKeys.resend,
                           recognizer: TapGestureRecognizer()..onTap = () {},
                           style: AppTextStyle.bold24Black.copyWith(
-                            fontSize: 14.sp,
+                            fontSize: FontSizeManager.fontSize14,
                             color: AppColors.primary,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  48.verticalSpace,
+                  SpaceSizeBoxManager.spaceV48,
 
                   // Verify Button
                   AppElevatedButton.withTitle(
@@ -147,10 +156,10 @@ class _OtpVerificationScreenState
                     color: AppColors.primary,
                     textColor: AppColors.white,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(RoundSizeManager.r8),
                     ),
                   ),
-                  24.verticalSpace,
+                  SpaceSizeBoxManager.spaceV24,
                 ],
               ),
             ),

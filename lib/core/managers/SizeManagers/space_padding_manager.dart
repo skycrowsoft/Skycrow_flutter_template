@@ -1,0 +1,46 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class SpacePaddingManager {
+  static double spacePaddingH2 = 2.0.h;
+  static double spacePaddingW2 = 2.0.w;
+  static double spacePaddingH4 = 4.0.h;
+  static double spacePaddingW4 = 4.0.w;
+  static double spacePaddingH8 = 8.0.h;
+  static double spacePaddingW8 = 8.0.w;
+  static double spacePaddingH10 = 10.0.h;
+  static double spacePaddingW10 = 10.0.w;
+  static double spacePaddingH12 = 12.0.h;
+  static double spacePaddingW12 = 12.0.w;
+  static double spacePaddingH14 = 14.0.h;
+  static double spacePaddingW14 = 14.0.w;
+  static double spacePaddingH16 = 16.0.h;
+  static double spacePaddingW16 = 16.0.w;
+  static double spacePaddingH20 = 20.0.h;
+  static double spacePaddingW20 = 20.0.w;
+  static double spacePaddingH24 = 24.0.h;
+  static double spacePaddingW24 = 24.0.w;
+  static double spacePaddingH28 = 28.0.h;
+  static double spacePaddingW28 = 28.0.w;
+  static double spacePaddingH32 = 32.0.h;
+  static double spacePaddingW32 = 32.0.w;
+  static double spacePaddingH36 = 36.0.h;
+  static double spacePaddingW36 = 36.0.w;
+  static double spacePaddingH40 = 40.0.h;
+  static double spacePaddingW40 = 40.0.w;
+  static double spacePaddingH44 = 44.0.h;
+  static double spacePaddingW44 = 44.0.w;
+  static double spacePaddingH48 = 48.0.h;
+  static double spacePaddingW48 = 48.0.w;
+  static double spacePaddingH50 = 50.0.h;
+  static double spacePaddingW50 = 50.0.w;
+  static double spacePaddingH55 = 55.0.h;
+  static double spacePaddingW55 = 55.0.w;
+  static double spacePaddingH56 = 56.0.h;
+  static double spacePaddingW56 = 56.0.w;
+  static double spacePaddingH64 = 64.0.h;
+  static double spacePaddingW64 = 64.0.w;
+  static double spacePaddingH80 = 80.0.h;
+  static double spacePaddingW80 = 80.0.w;
+  static double spacePaddingH160 = 160.0.h;
+  static double spacePaddingW160 = 160.0.w;
+}

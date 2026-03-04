@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/localization/app_localization_keys.dart';
 import '../../../../core/utils/Colors/app_colors.dart';
@@ -14,6 +13,11 @@ import 'widgets/auth_header_widget.dart';
 import 'widgets/social_login_button.dart';
 import '../../../../core/utils/style/text_style.dart';
 import '../../../../core/utils/Colors/text_colors.dart';
+import 'package:emam/core/managers/SizeManagers/font_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/round_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_sizebox_manager.dart';
+import 'package:emam/core/utils/Components/TextApp/text_app.dart';
 
 class RegisterScreen extends BaseStatefulScreenWidget {
   const RegisterScreen({super.key});
@@ -38,14 +42,16 @@ class _RegisterScreen extends BaseScreenState<RegisterScreen>
         backgroundColor: AppColors.white,
         body: Column(
           children: [
-            const AuthHeaderWidget(showBackButton: false),
+            const AuthHeaderWidget(),
             Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                padding: EdgeInsets.symmetric(
+                  horizontal: SpacePaddingManager.spacePaddingW16,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    16.verticalSpace,
+                    SpaceSizeBoxManager.spaceV16,
                     Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: GestureDetector(
@@ -56,10 +62,10 @@ class _RegisterScreen extends BaseScreenState<RegisterScreen>
                             Icon(
                               Icons.arrow_back_ios,
                               color: AppColors.black,
-                              size: 14.sp,
+                              size: FontSizeManager.fontSize14,
                             ),
-                            4.horizontalSpace,
-                            Text(
+                            SpaceSizeBoxManager.spaceH4,
+                            TextApp(text: 
                               LocalizationKeys.back,
                               style: AppTextStyle.semiBold14.copyWith(
                                 color: AppColors.black,
@@ -69,24 +75,24 @@ class _RegisterScreen extends BaseScreenState<RegisterScreen>
                         ),
                       ),
                     ),
-                    24.verticalSpace,
-                    Text(
+                    SpaceSizeBoxManager.spaceV24,
+                    TextApp(text: 
                       LocalizationKeys.newAccount,
                       textAlign: TextAlign.center,
                       style: AppTextStyle.bold24.copyWith(
-                        fontSize: 25.sp,
+                        fontSize: FontSizeManager.fontSize25,
                         letterSpacing: -0.2,
                       ),
                     ),
-                    8.verticalSpace,
-                    Text(
+                    SpaceSizeBoxManager.spaceV8,
+                    TextApp(text: 
                       LocalizationKeys.welcomeMessageRegister,
                       textAlign: TextAlign.center,
                       style: AppTextStyle.medium16.copyWith(
                         color: AppColors.grey,
                       ),
                     ),
-                    32.verticalSpace,
+                    SpaceSizeBoxManager.spaceV32,
 
                     // User Name Field
                     AppTextFormFieldWithHieght(
@@ -94,25 +100,27 @@ class _RegisterScreen extends BaseScreenState<RegisterScreen>
                       controller: nameController,
                       background: AppColors.inputBackground,
                       enableBorderColor: AppColors.inputBackground,
-                      radius: 4.r,
+                      radius: RoundSizeManager.r4,
                       label: const SizedBox.shrink(),
                       title: '',
                       requiredTitle: false,
                       hintStyle: AppTextStyle.semiBold14.copyWith(
                         color: TextColors.hintColor,
-                        fontSize: 16.sp,
+                        fontSize: FontSizeManager.fontSize16,
                       ),
                       suffixIconWidget: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20.w),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: SpacePaddingManager.spacePaddingW20,
+                        ),
                         child: Assets.svg.user.svg(
-                          width: 20.w,
-                          height: 20.w,
+                          width: SpacePaddingManager.spacePaddingW20,
+                          height: SpacePaddingManager.spacePaddingH20,
                           color: AppColors.grey,
                         ),
                       ),
                       onSaved: (v) {},
                     ),
-                    16.verticalSpace,
+                    SpaceSizeBoxManager.spaceV16,
 
                     // Email Field
                     AppTextFormFieldWithHieght(
@@ -120,26 +128,28 @@ class _RegisterScreen extends BaseScreenState<RegisterScreen>
                       controller: emailController,
                       background: AppColors.inputBackground,
                       enableBorderColor: AppColors.inputBackground,
-                      radius: 4.r,
+                      radius: RoundSizeManager.r4,
                       label: const SizedBox.shrink(),
                       title: '',
                       requiredTitle: false,
                       hintStyle: AppTextStyle.semiBold14.copyWith(
                         color: TextColors.hintColor,
-                        fontSize: 16.sp,
+                        fontSize: FontSizeManager.fontSize16,
                       ),
                       suffixIconWidget: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20.w),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: SpacePaddingManager.spacePaddingW20,
+                        ),
                         child: Assets.svg.email.svg(
-                          width: 20.w,
-                          height: 20.w,
+                          width: SpacePaddingManager.spacePaddingW20,
+                          height: SpacePaddingManager.spacePaddingH20,
                           color: AppColors.grey,
                         ),
                       ),
                       textInputType: TextInputType.emailAddress,
                       onSaved: (v) {},
                     ),
-                    16.verticalSpace,
+                    SpaceSizeBoxManager.spaceV16,
 
                     // Password Field
                     AppTextFormFieldWithHieght(
@@ -147,34 +157,36 @@ class _RegisterScreen extends BaseScreenState<RegisterScreen>
                       controller: passwordController,
                       background: AppColors.inputBackground,
                       enableBorderColor: AppColors.inputBackground,
-                      radius: 4.r,
+                      radius: RoundSizeManager.r4,
                       label: const SizedBox.shrink(),
                       title: '',
                       requiredTitle: false,
                       obscure: true,
                       hintStyle: AppTextStyle.semiBold14.copyWith(
                         color: TextColors.hintColor,
-                        fontSize: 16.sp,
+                        fontSize: FontSizeManager.fontSize16,
                       ),
                       suffixIconWidget: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20.w),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: SpacePaddingManager.spacePaddingW20,
+                        ),
                         child: Assets.svg.lock.svg(
-                          width: 20.w,
-                          height: 20.w,
+                          width: SpacePaddingManager.spacePaddingW20,
+                          height: SpacePaddingManager.spacePaddingH20,
                           color: AppColors.grey,
                         ),
                       ),
                       onSaved: (v) {},
                     ),
-                    16.verticalSpace,
+                    SpaceSizeBoxManager.spaceV16,
 
                     // Terms and Conditions
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         SizedBox(
-                          height: 14.w,
-                          width: 14.w,
+                          height: SpacePaddingManager.spacePaddingH14,
+                          width: SpacePaddingManager.spacePaddingW14,
                           child: Checkbox(
                             value: isTermsAndConditionSelected,
                             onChanged: (value) {
@@ -184,7 +196,9 @@ class _RegisterScreen extends BaseScreenState<RegisterScreen>
                             },
                             activeColor: AppColors.primary,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(4.r),
+                              borderRadius: BorderRadius.circular(
+                                RoundSizeManager.r4,
+                              ),
                             ),
                             side: const BorderSide(color: AppColors.border),
                           ),
@@ -193,7 +207,7 @@ class _RegisterScreen extends BaseScreenState<RegisterScreen>
                           text: TextSpan(
                             text: LocalizationKeys.bySigningUpYouAgree,
                             style: AppTextStyle.medium16.copyWith(
-                              fontSize: 12.sp,
+                              fontSize: FontSizeManager.fontSize12,
                               color: AppColors.grey,
                             ),
                             children: [
@@ -201,7 +215,7 @@ class _RegisterScreen extends BaseScreenState<RegisterScreen>
                                 text: LocalizationKeys.termsOfService,
                                 style: AppTextStyle.bold24.copyWith(
                                   color: AppColors.primary,
-                                  fontSize: 12.sp,
+                                  fontSize: FontSizeManager.fontSize12,
                                 ),
                               ),
                             ],
@@ -209,37 +223,41 @@ class _RegisterScreen extends BaseScreenState<RegisterScreen>
                         ),
                       ],
                     ),
-                    24.verticalSpace,
+                    SpaceSizeBoxManager.spaceV24,
 
                     // Create Account Button
                     SizedBox(
-                      height: 55.h,
+                      height: SpacePaddingManager.spacePaddingH55,
                       child: AppElevatedButton(
                         onPressed: () {
                           // Registration Logic
                         },
                         color: AppColors.primary,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4.r),
+                          borderRadius: BorderRadius.circular(
+                            RoundSizeManager.r4,
+                          ),
                         ),
-                        label: Text(
+                        label: TextApp(text: 
                           LocalizationKeys.signUp,
                           style: AppTextStyle.bold24.copyWith(
-                            fontSize: 16.sp,
+                            fontSize: FontSizeManager.fontSize16,
                             color: AppColors.white,
                           ),
                         ),
                       ),
                     ),
-                    24.verticalSpace,
+                    SpaceSizeBoxManager.spaceV24,
 
                     // Or Separator
                     Row(
                       children: [
                         Expanded(child: Divider(color: AppColors.border)),
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16.w),
-                          child: Text(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: SpacePaddingManager.spacePaddingW16,
+                          ),
+                          child: TextApp(text: 
                             LocalizationKeys.or,
                             style: AppTextStyle.medium16.copyWith(
                               fontWeight: FontWeight.w600,
@@ -250,29 +268,29 @@ class _RegisterScreen extends BaseScreenState<RegisterScreen>
                         Expanded(child: Divider(color: AppColors.border)),
                       ],
                     ),
-                    24.verticalSpace,
+                    SpaceSizeBoxManager.spaceV24,
 
                     // Social Login Buttons
                     SocialLoginButton(
                       iconPath: Assets.svg.google.path,
                       title: LocalizationKeys.signUpWithGoogle,
-                      borderRadius: 4.r,
+                      borderRadius: RoundSizeManager.r4,
                       textStyle: AppTextStyle.semiBold14.copyWith(
                         color: AppColors.black,
                       ),
                       onPressed: () {},
                     ),
-                    16.verticalSpace,
+                    SpaceSizeBoxManager.spaceV16,
                     SocialLoginButton(
                       iconPath: Assets.svg.apple.path,
                       title: LocalizationKeys.signUpWithApple,
-                      borderRadius: 4.r,
+                      borderRadius: RoundSizeManager.r4,
                       textStyle: AppTextStyle.semiBold14.copyWith(
                         color: AppColors.black,
                       ),
                       onPressed: () {},
                     ),
-                    48.verticalSpace,
+                    SpaceSizeBoxManager.spaceV48,
                   ],
                 ),
               ),

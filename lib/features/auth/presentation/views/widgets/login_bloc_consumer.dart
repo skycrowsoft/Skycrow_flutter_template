@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/enums/general.dart';
-import '../../../../../core/managers/SizeManagers/spacing_size_manager.dart';
+import '../../../../../core/managers/SizeManagers/round_size_manager.dart';
 import '../../../../../core/routing/app_routes_manager.dart';
 import '../../../../../core/utils/Alerts/sweet_alert.dart';
 import '../../../../../core/utils/Colors/app_colors.dart';
@@ -47,7 +47,7 @@ class LoginBlocConsumer extends StatelessWidget {
         return AppElevatedButton.withTitle(
           title: LocalizationKeys.signIn,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(SpacingSizeManager.s30),
+            borderRadius: BorderRadius.circular(RoundSizeManager.r30),
           ),
           onPressed: () async {
             String? fullPhone = await phoneNumberFormFieldKey.currentState

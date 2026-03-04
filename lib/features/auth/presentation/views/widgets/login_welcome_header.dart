@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../core/managers/SizeManagers/spacing_size_manager.dart';
+import '../../../../../core/managers/SizeManagers/round_size_manager.dart';
 import '../../../../../core/utils/Colors/app_colors.dart';
 import '../../../../../core/utils/Components/TextApp/text_app.dart';
 import '../../../../../core/localization/app_localization_keys.dart';
@@ -12,7 +12,7 @@ class LoginWelcomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: SpacingSizeManager.s10,
+      spacing: RoundSizeManager.r10,
       children: [
         // Assets.images.materialStations.image(width: 200.h),
         Column(

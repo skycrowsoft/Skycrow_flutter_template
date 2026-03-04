@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'base_bottom_sheet_widget.dart';
+import 'package:emam/core/extensions/context_extensions.dart';
+import 'package:emam/core/managers/SizeManagers/round_size_manager.dart';
 
 class AppBottomSheet {
   static openAppBottomSheet(
@@ -15,13 +17,13 @@ class AppBottomSheet {
       useSafeArea: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(20.r),
-          topRight: Radius.circular(20.r),
+          topLeft: Radius.circular(RoundSizeManager.r20),
+          topRight: Radius.circular(RoundSizeManager.r20),
         ),
       ),
       builder: (context) => Padding(
         padding:
-            EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+            EdgeInsets.only(bottom: context.mediaQuery.viewInsets.bottom),
         child: BaseBottomSheetWidget(
           closeIcon: closeIcon,
           title: title,
@@ -44,7 +46,7 @@ class AppBottomSheet {
       backgroundColor: backgroundColor,
       builder: (context) => Padding(
         padding:
-            EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+            EdgeInsets.only(bottom: context.mediaQuery.viewInsets.bottom),
         child: child,
       ),
     );
@@ -54,8 +56,8 @@ class AppBottomSheet {
 
   static final bottomSheetShapes = RoundedRectangleBorder(
     borderRadius: BorderRadius.only(
-      topLeft: Radius.circular(20.r),
-      topRight: Radius.circular(20.r),
+      topLeft: Radius.circular(RoundSizeManager.r20),
+      topRight: Radius.circular(RoundSizeManager.r20),
     ),
   );
 }

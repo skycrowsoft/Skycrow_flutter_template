@@ -1,5 +1,5 @@
+import 'package:emam/core/validations/validator.dart';
 import 'package:flutter/material.dart';
-import 'package:template/core/validations/validator.dart';
 
 import '../utils/Components/FiledComponents/country_picker_form_field_widget.dart';
 import '../utils/Components/FiledComponents/custom_drop_down_form_filed_widget.dart';

@@ -1,3 +1,4 @@
+import 'package:emam/core/extensions/context_extensions.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,6 +10,13 @@ import '../../../../core/utils/Components/app_buttons/app_elevated_button.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../gen/assets.gen.dart';
 import '../../../../core/utils/style/text_style.dart';
+import 'package:emam/core/managers/SizeManagers/round_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/font_size_manager.dart';
+import 'package:emam/core/managers/ColorsManager/color_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_sizebox_manager.dart';
+import 'package:emam/core/utils/Components/TextApp/text_app.dart';
+
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -24,7 +32,7 @@ class WelcomeScreen extends StatelessWidget {
             top: 0,
             left: 0,
             right: 0,
-            height: MediaQuery.of(context).size.height * 0.6,
+            height: context.screenHeight * 0.6,
             child: Image.asset(Assets.images.mosque.path, fit: BoxFit.cover),
           ),
 
@@ -34,18 +42,18 @@ class WelcomeScreen extends StatelessWidget {
             left: 0,
             right: 0,
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 40.h),
+              padding: EdgeInsets.symmetric(horizontal: SpacePaddingManager.spacePaddingW24, vertical: SpacePaddingManager.spacePaddingH40),
               decoration: BoxDecoration(
                 color: AppColors.white,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(
-                    40.r,
+                    RoundSizeManager.r40,
                   ), // More pronounced curve as per design
-                  topRight: Radius.circular(40.r),
+                  topRight: Radius.circular(RoundSizeManager.r40),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
+                    color: ColorManager.black.withOpacity(0.1),
                     blurRadius: 20,
                     offset: const Offset(0, -5),
                   ),
@@ -54,18 +62,18 @@ class WelcomeScreen extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
+                  TextApp(text: 
                     LocalizationKeys.welcomeToMosquesApp,
                     textAlign: TextAlign.center,
                     style: AppTextStyle.bold24,
                   ),
-                  16.verticalSpace,
-                  Text(
+                  SpaceSizeBoxManager.spaceV16,
+                  TextApp(text: 
                     LocalizationKeys.welcomeDescription,
                     textAlign: TextAlign.center,
                     style: AppTextStyle.regular16.copyWith(height: 1.5),
                   ),
-                  32.verticalSpace,
+                  SpaceSizeBoxManager.spaceV32,
                   AppElevatedButton.withTitle(
                     title: LocalizationKeys.signIn,
                     onPressed: () {
@@ -74,10 +82,10 @@ class WelcomeScreen extends StatelessWidget {
                     color: AppColors.primary,
                     textColor: AppColors.white,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(RoundSizeManager.r8),
                     ),
                   ),
-                  24.verticalSpace,
+                  SpaceSizeBoxManager.spaceV24,
                   RichText(
                     text: TextSpan(
                       text: LocalizationKeys.donotHavePersonalAccount,
@@ -92,14 +100,14 @@ class WelcomeScreen extends StatelessWidget {
                               Utils.goToRoute(AppRoutesManager.register);
                             },
                           style: AppTextStyle.bold24Black.copyWith(
-                            fontSize: 14.sp,
+                            fontSize: FontSizeManager.fontSize14,
                             color: AppColors.primary,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  16.verticalSpace,
+                  SpaceSizeBoxManager.spaceV16,
                 ],
               ),
             ),

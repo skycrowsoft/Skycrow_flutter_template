@@ -3,6 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../Colors/app_colors.dart';
 import 'square_circle_loading_widget.dart';
+import 'package:emam/core/managers/SizeManagers/font_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_sizebox_manager.dart';
 
 class FullScreenLoaderWidget extends StatelessWidget {
   final String? message;
@@ -44,12 +47,12 @@ class FullScreenLoaderWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         flashLoading(color),
-        const SizedBox(width: 20),
+        SpaceSizeBoxManager.spaceH20,
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10.r),
+          padding: EdgeInsets.symmetric(horizontal: SpacePaddingManager.spacePaddingW10),
           child: Text(message!,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20, color: color)),
+              style: TextStyle(fontSize: FontSizeManager.fontSize20, color: color)),
         )
       ],
     );

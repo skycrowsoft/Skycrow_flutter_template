@@ -4,11 +4,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:textfield_datepicker/textfield_datepicker.dart';
 
 import '../../../extensions/extension_string.dart';
+import '../../../managers/SizeManagers/space_sizebox_manager.dart';
 import '../../Colors/app_colors.dart';
 import '../../Colors/text_colors.dart';
 import '../../Formats/app_date_format.dart';
 import '../../../managers/SizeManagers/font_size_manager.dart';
 import '../../widgets/base_stateless_widget.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
 
 // ignore: must_be_immutable
 class DatePickerFormFiledWidget extends BaseStatelessWidget {
@@ -71,7 +73,7 @@ class DatePickerFormFiledWidget extends BaseStatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
-        const SizedBox(height: 10),
+        SpaceSizeBoxManager.spaceV10,
         TextfieldDatePicker(
           focusNode: focusNode,
 

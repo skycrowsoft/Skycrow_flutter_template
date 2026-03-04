@@ -5,10 +5,13 @@ import 'package:flutter/services.dart';
 import '../../../../gen/assets.gen.dart';
 import '../../../managers/BaseManagers/themer.dart';
 import '../../../managers/SizeManagers/font_size_manager.dart';
-import '../../../managers/SizeManagers/spacing_size_manager.dart';
+import '../../../managers/SizeManagers/round_size_manager.dart';
 import '../../Colors/app_colors.dart';
 import '../../Colors/text_colors.dart';
 import '../../style/text_style.dart';
+import 'package:emam/core/managers/SizeManagers/space_sizebox_manager.dart';
+import 'package:emam/core/managers/SizeManagers/font_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/round_size_manager.dart';
 
 class AppTextFormField extends StatefulWidget {
   final String? title;
@@ -124,7 +127,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> with Themer {
                       ),
                 ),
               ),
-        10.verticalSpace,
+        SpaceSizeBoxManager.spaceV10,
         TextFormField(
           enabled: widget.enable,
           readOnly: widget.readOnly,
@@ -132,7 +135,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> with Themer {
           obscureText: obscure,
           style: AppTextStyle.semiBold14.copyWith(
             color: TextColors.titleColor,
-            fontSize: 16.sp,
+            fontSize: FontSizeManager.fontSize16,
           ),
           controller: widget.controller,
           autofillHints: widget.autofillHints,
@@ -146,7 +149,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> with Themer {
             hintText: widget.hintText,
             fillColor: widget.background,
             filled: true,
-            contentPadding: EdgeInsets.all(SpacingSizeManager.s8),
+            contentPadding: EdgeInsets.all(RoundSizeManager.r8),
             hintStyle:
                 widget.hintStyle ??
                 AppTextStyle.regular16.copyWith(
@@ -154,7 +157,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> with Themer {
                 ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(
-                widget.radius ?? SpacingSizeManager.s30,
+                widget.radius ?? RoundSizeManager.r30,
               ),
               borderSide: BorderSide(
                 color: widget.enableBorderColor ?? AppColors.border,
@@ -162,7 +165,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> with Themer {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(
-                widget.radius ?? SpacingSizeManager.s30,
+                widget.radius ?? RoundSizeManager.r30,
               ),
               borderSide: BorderSide(
                 color: widget.focusColor ?? AppColors.border,
@@ -171,7 +174,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> with Themer {
             focusColor: widget.focusColor,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(
-                widget.radius ?? SpacingSizeManager.s30,
+                widget.radius ?? RoundSizeManager.r30,
               ),
             ),
             suffixIcon: widget.suffix,
@@ -338,7 +341,7 @@ class _AppTextFormFieldWithHieghtState extends State<AppTextFormFieldWithHieght>
                         ),
                   ),
                 ),
-          10.verticalSpace,
+          SpaceSizeBoxManager.spaceV10,
           TextFormField(
             enabled: widget.enable,
             readOnly: widget.readOnly,
@@ -346,7 +349,7 @@ class _AppTextFormFieldWithHieghtState extends State<AppTextFormFieldWithHieght>
             obscureText: obscure,
             style: AppTextStyle.semiBold14.copyWith(
               color: TextColors.titleColor,
-              fontSize: 12.sp,
+              fontSize: FontSizeManager.fontSize12,
             ),
             controller: widget.controller,
             autofillHints: widget.autofillHints,
@@ -369,7 +372,7 @@ class _AppTextFormFieldWithHieghtState extends State<AppTextFormFieldWithHieght>
                   AppTextStyle.regular14.copyWith(color: TextColors.hintColor),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(
-                  widget.radius ?? SpacingSizeManager.s8,
+                  widget.radius ?? RoundSizeManager.r8,
                 ),
                 borderSide: BorderSide(
                   color: widget.enableBorderColor ?? AppColors.border,
@@ -377,7 +380,7 @@ class _AppTextFormFieldWithHieghtState extends State<AppTextFormFieldWithHieght>
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(
-                  widget.radius ?? SpacingSizeManager.s8,
+                  widget.radius ?? RoundSizeManager.r8,
                 ),
                 borderSide: BorderSide(
                   color: widget.focusColor ?? AppColors.border,
@@ -386,7 +389,7 @@ class _AppTextFormFieldWithHieghtState extends State<AppTextFormFieldWithHieght>
               focusColor: widget.focusColor,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(
-                  widget.radius ?? SpacingSizeManager.s8,
+                  widget.radius ?? RoundSizeManager.r8,
                 ),
               ),
               suffixIcon:
@@ -412,7 +415,7 @@ class _AppTextFormFieldWithHieghtState extends State<AppTextFormFieldWithHieght>
                           icon: Icon(
                             widget.suffixIcon,
                             color: TextColors.hintColor,
-                            size: 15.sp,
+                            size: FontSizeManager.fontSize15,
                           ),
                         )
                       : widget.suffixIcon != null
@@ -421,7 +424,7 @@ class _AppTextFormFieldWithHieghtState extends State<AppTextFormFieldWithHieght>
                           child: Icon(
                             widget.suffixIcon,
                             color: TextColors.hintColor,
-                            size: 15.sp,
+                            size: FontSizeManager.fontSize15,
                           ),
                         )
                       : widget.suffix),

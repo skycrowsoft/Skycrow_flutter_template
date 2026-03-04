@@ -1,5 +1,5 @@
+import 'package:emam/core/validations/validator.dart';
 import 'package:flutter/material.dart';
-import 'package:template/core/validations/validator.dart';
 
 import '../extensions/context_extensions.dart';
 import '../localization/app_localization_keys.dart';

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../Colors/app_colors.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
 
 class PagingSwipeToRefreshListWidget extends StatelessWidget {
   final VoidCallback reachedEndOfScroll;
@@ -95,7 +96,7 @@ class PagingSwipeToRefreshListWidget extends StatelessWidget {
   Widget pagingLoadingWidget(bool isLoading) {
     return AnimatedContainer(
       curve: Curves.fastOutSlowIn,
-      padding: const EdgeInsets.all(10.0),
+      padding:  EdgeInsets.all(SpacePaddingManager.spacePaddingW10),
       height: isLoading ? 55.0 : 0,
       color: AppColors.white,
       duration: const Duration(milliseconds: 300),

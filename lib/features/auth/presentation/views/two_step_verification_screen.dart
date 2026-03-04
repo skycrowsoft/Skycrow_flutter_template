@@ -2,14 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/localization/app_localization_keys.dart';
+import '../../../../core/managers/SizeManagers/space_padding_manager.dart';
 import '../../../../core/routing/app_routes_manager.dart';
-import '../../../../core/managers/SizeManagers/spacing_size_manager.dart';
+import '../../../../core/managers/SizeManagers/round_size_manager.dart';
 import '../../../../core/utils/Colors/app_colors.dart';
 import '../../../../core/utils/Components/app_buttons/app_elevated_button.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/utils/widgets/base_stateful_screen_widget.dart';
 import 'widgets/auth_header_widget.dart';
 import '../../../../core/utils/style/text_style.dart';
+import 'package:emam/core/managers/ColorsManager/color_manager.dart';
+import 'package:emam/core/managers/SizeManagers/font_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/round_size_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_padding_manager.dart';
+import 'package:emam/core/managers/SizeManagers/space_sizebox_manager.dart';
+import 'package:emam/core/utils/Components/TextApp/text_app.dart';
+
+
+
 
 class TwoStepVerificationScreen extends BaseStatefulScreenWidget {
   const TwoStepVerificationScreen({super.key});
@@ -44,43 +54,43 @@ class _TwoStepVerificationScreenState
       backgroundColor: AppColors.white,
       body: Column(
         children: [
-          AuthHeaderWidget(showBackButton: true),
+          AuthHeaderWidget(),
           Expanded(
             child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: SpacingSizeManager.s24),
+              padding: EdgeInsets.symmetric(horizontal: SpacePaddingManager.spacePaddingW24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  16.verticalSpace,
-                  Text(
+                  SpaceSizeBoxManager.spaceV16,
+                  TextApp(text: 
                     LocalizationKeys.twoStepVerification,
                     textAlign: TextAlign.center,
                     style: AppTextStyle.bold24,
                   ),
-                  8.verticalSpace,
-                  Text(
+                  SpaceSizeBoxManager.spaceV8,
+                  TextApp(text: 
                     LocalizationKeys.enterPhoneToSendCode,
                     textAlign: TextAlign.center,
                     style: AppTextStyle.regular16,
                   ),
-                  32.verticalSpace,
+                  SpaceSizeBoxManager.spaceV32,
 
                   // Tabs
                   Container(
-                    height: 48.h,
+                    height: SpacePaddingManager.spacePaddingH48,
                     decoration: BoxDecoration(
                       color: AppColors.inputBackground,
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(RoundSizeManager.r8),
                     ),
                     child: TabBar(
                       controller: tabController,
                       indicator: BoxDecoration(
                         color: AppColors.white,
-                        borderRadius: BorderRadius.circular(8.r),
+                        borderRadius: BorderRadius.circular(RoundSizeManager.r8),
                         border: Border.all(color: AppColors.border),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
+                            color: ColorManager.black.withOpacity(0.05),
                             blurRadius: 4,
                             offset: const Offset(0, 2),
                           ),
@@ -99,36 +109,36 @@ class _TwoStepVerificationScreenState
                       ],
                     ),
                   ),
-                  24.verticalSpace,
+                  SpaceSizeBoxManager.spaceV24,
 
                   // Tab Views
                   SizedBox(
-                    height: 80.h,
+                    height: SpacePaddingManager.spacePaddingH80,
                     child: TabBarView(
                       controller: tabController,
                       physics: const NeverScrollableScrollPhysics(),
                       children: [
                         // Phone Tab Content
                         Container(
-                          height: 56.h,
+                          height: SpacePaddingManager.spacePaddingH56,
                           decoration: BoxDecoration(
                             color: AppColors.white,
-                            borderRadius: BorderRadius.circular(8.r),
+                            borderRadius: BorderRadius.circular(RoundSizeManager.r8),
                             border: Border.all(color: AppColors.primary),
                           ),
                           child: Row(
                             children: [
                               Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                padding: EdgeInsets.symmetric(horizontal: SpacePaddingManager.spacePaddingW16),
                                 child: Row(
                                   children: [
-                                    Text(
+                                    TextApp(text: 
                                       '+974',
                                       style: AppTextStyle.medium16.copyWith(
                                         color: AppColors.black,
                                       ),
                                     ),
-                                    4.horizontalSpace,
+                                    SpaceSizeBoxManager.spaceH4,
                                     Icon(
                                       Icons.keyboard_arrow_down,
                                       color: AppColors.black,
@@ -138,7 +148,7 @@ class _TwoStepVerificationScreenState
                               ),
                               Container(
                                 width: 1.w,
-                                height: 24.h,
+                                height: SpacePaddingManager.spacePaddingH24,
                                 color: AppColors.divider,
                               ),
                               Expanded(
@@ -152,17 +162,17 @@ class _TwoStepVerificationScreenState
                                       color: AppColors.hintText,
                                     ),
                                     contentPadding: EdgeInsets.symmetric(
-                                      horizontal: 16.w,
+                                      horizontal: SpacePaddingManager.spacePaddingW16,
                                     ),
                                   ),
                                 ),
                               ),
                               Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                padding: EdgeInsets.symmetric(horizontal: SpacePaddingManager.spacePaddingW16),
                                 child: Icon(
                                   Icons.check_circle,
                                   color: AppColors.success,
-                                  size: 20.sp,
+                                  size: FontSizeManager.fontSize20,
                                 ),
                               ),
                             ],
@@ -171,7 +181,7 @@ class _TwoStepVerificationScreenState
 
                         // Email Tab Content
                         Center(
-                          child: Text(
+                          child: TextApp(text: 
                             LocalizationKeys.enterEmailHint,
                             style: TextStyle(
                               color: AppColors.grey,
@@ -182,7 +192,7 @@ class _TwoStepVerificationScreenState
                       ],
                     ),
                   ),
-                  32.verticalSpace,
+                  SpaceSizeBoxManager.spaceV32,
 
                   // Send Code Button
                   AppElevatedButton.withTitle(
@@ -193,7 +203,7 @@ class _TwoStepVerificationScreenState
                     color: AppColors.primary,
                     textColor: AppColors.white,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(RoundSizeManager.r8),
                     ),
                   ),
                 ],

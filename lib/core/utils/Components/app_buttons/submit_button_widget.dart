@@ -1,10 +1,13 @@
+import 'package:emam/core/managers/SizeManagers/space_sizebox_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../extensions/extension_string.dart';
-import '../../../managers/SizeManagers/spacing_size_manager.dart';
+import '../../../managers/SizeManagers/round_size_manager.dart';
 import '../../../managers/SizeManagers/font_size_manager.dart';
+import '../../../managers/SizeManagers/space_padding_manager.dart';
 import 'app_elevated_button.dart';
+import 'package:emam/core/managers/ColorsManager/color_manager.dart';
 
 class SubmitButtonWidget extends StatelessWidget {
   final String title;
@@ -50,21 +53,21 @@ class SubmitButtonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding:
-          padding ?? EdgeInsets.symmetric(horizontal: SpacingSizeManager.s24),
+          padding ?? EdgeInsets.symmetric(horizontal: SpacePaddingManager.spacePaddingH24),
       margin: margin,
       decoration: withoutShape
           ? withoutCustomShape
                 ? decoration
                 : BoxDecoration(
-                    color: backgroundColor ?? Colors.white,
+                    color: backgroundColor ?? ColorManager.white,
                     border: Border.all(color: const Color(0xff798CA4)),
                   )
           : ShapeDecoration(
-              color: Colors.white,
+              color: ColorManager.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(SpacingSizeManager.s20),
-                  topRight: Radius.circular(SpacingSizeManager.s20),
+                  topLeft: Radius.circular(RoundSizeManager.r20),
+                  topRight: Radius.circular(RoundSizeManager.r20),
                 ),
               ),
               shadows:
@@ -83,13 +86,13 @@ class SubmitButtonWidget extends StatelessWidget {
         children: [
           ...!hint.isNullOrEmpty
               ? [
-                  const SizedBox(height: 16),
+                  SpaceSizeBoxManager.spaceV16,
                   Center(
                     child: Text(
                       hint!,
                       style: TextStyle(
                         color: const Color(0xFF667084),
-                        fontSize: 12.sp,
+                        fontSize: FontSizeManager.fontSize12,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -98,9 +101,9 @@ class SubmitButtonWidget extends StatelessWidget {
                 ]
               : sizeTop != null
               ? [SizedBox(height: sizeTop)]
-              : [SizedBox(height: SpacingSizeManager.s24)],
+              : [SpaceSizeBoxManager.spaceH24],
           Padding(
-            padding: EdgeInsets.symmetric(vertical: SpacingSizeManager.s4),
+            padding: EdgeInsets.symmetric(vertical: SpacePaddingManager.spacePaddingH4),
             child: AppElevatedButton(
               label:
                   child ??
@@ -110,7 +113,7 @@ class SubmitButtonWidget extends StatelessWidget {
                     style:
                         titleStyle ??
                         TextStyle(
-                          color: Colors.white,
+                          color: ColorManager.white,
                           fontSize: fontSize ?? FontSizeManager.fontSize16,
                           fontWeight: FontWeight.w600,
                         ),
@@ -122,7 +125,7 @@ class SubmitButtonWidget extends StatelessWidget {
           ),
           sizeBottom != null
               ? SizedBox(height: sizeBottom)
-              : SizedBox(height: SpacingSizeManager.s24),
+              :SpaceSizeBoxManager.spaceH24,
         ],
       ),
     );

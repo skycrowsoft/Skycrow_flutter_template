@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:emam/core/extensions/context_extensions.dart';
 
 mixin ScreenSizer {
   late double height;
@@ -6,7 +7,7 @@ mixin ScreenSizer {
   late Orientation orientation;
 
   void initScreenSizer(BuildContext context) {
-    var mediaQueryData = MediaQuery.of(context);
+    var mediaQueryData = context.mediaQuery;
     width = mediaQueryData.size.width;
     height = mediaQueryData.size.height;
     orientation = mediaQueryData.orientation;
